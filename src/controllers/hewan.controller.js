@@ -66,3 +66,21 @@ const createHewan = async (req, res) => {
     });
   }
 };
+
+// READ ALL
+const getAllHewan = async (req, res) => {
+  try {
+    const hewan = await hewanService.getAllHewan(req.user.id);
+
+    return res.status(200).json({
+      success: true,
+      message: 'Berhasil mengambil semua data hewan',
+      data: hewan
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
