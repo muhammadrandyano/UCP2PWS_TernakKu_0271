@@ -112,3 +112,41 @@ const getHewanById = async (req, res) => {
     });
   }
 };
+
+// UPDATE
+const updateHewan = async (req, res) => {
+  try {
+    const validationError = validateHewan(req.body, true);
+
+    if (validationError) {
+      return res.status(400).json({
+        success: false,
+        message: validationError
+      });
+    }
+
+    const hewan = await hewanService.updateHewan(
+      req.params.id,
+      req.user.id,
+      req.body
+    );
+
+    if (!hewan) {
+      return res.status(404).json({
+        success: false,
+        message: 'Hewan tidak ditemukan'
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: 'Data hewan berhasil diperbarui',
+      data: hewan
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
