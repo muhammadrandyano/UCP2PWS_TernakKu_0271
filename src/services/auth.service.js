@@ -29,3 +29,57 @@ const register = async ({ nama, email, password }) => {
 
   return userData;
 };
+
+const login = async ({ email, password }) => {
+  // Cari user berdasarkan email
+  const user = await User.findOne({
+    where: { email }
+  });
+
+  if (!user) {
+    throw new Error('Email atau password salah');
+  }
+
+  // Verifikasi password
+  const isPasswordValid = await bcrypt.compare(
+    password,
+    user.password
+  );
+
+  if (!isPasswordValid) {
+    throw new Error('Email atau password salah');
+  }
+
+  // Pastikan JWT_SECRET tersedia
+  if (!process.env.JWT_SECRET) {
+    throw new Error('JWT_SECRET belum dikonfigurasi');
+  }
+
+  // Buat token JWT
+  const token = jwt.sign(
+    {
+      id: user.id,
+      email: user.email,
+      role: user.role
+    },
+    process.env.JWT_SECRET,
+    {
+      expiresIn: '1d'
+    }
+  );
+
+  return {
+    user: {
+      id: user.id,
+      nama: user.nama,
+      email: user.email,
+      role: user.role
+    },
+    token
+  };
+};
+
+module.exports = {
+  register,
+  login
+};
