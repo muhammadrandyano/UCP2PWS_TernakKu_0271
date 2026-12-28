@@ -12,3 +12,16 @@ const app = express();
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// Routes
+app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/users', userRoutes);
+app.use('/api/v1/hewan', hewanRoutes);
+
+// Health Check
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'TernakKu API is running!'
+  });
+});
