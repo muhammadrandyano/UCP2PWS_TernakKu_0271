@@ -23,3 +23,40 @@ const getHewanById = async (id, userId) => {
     where: { id, userId }
   });
 };
+
+const updateHewan = async (id, userId, data) => {
+  const hewan = await getHewanById(id, userId);
+
+  if (!hewan) return null;
+
+  const allowedFields = ['nama', 'jenis', 'umur', 'harga', 'status'];
+  const updateData = {};
+
+  for (const field of allowedFields) {
+    if (data[field] !== undefined) {
+      updateData[field] = data[field];
+    }
+  }
+
+  await hewan.update(updateData);
+
+  return hewan;
+};
+
+const deleteHewan = async (id, userId) => {
+  const hewan = await getHewanById(id, userId);
+
+  if (!hewan) return false;
+
+  await hewan.destroy();
+
+  return true;
+};
+
+module.exports = {
+  createHewan,
+  getAllHewan,
+  getHewanById,
+  updateHewan,
+  deleteHewan
+};
