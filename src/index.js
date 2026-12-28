@@ -25,3 +25,28 @@ app.get('/', (req, res) => {
     message: 'TernakKu API is running!'
   });
 });
+
+const PORT = process.env.PORT || 3000;
+
+async function startServer() {
+  try {
+    await sequelize.authenticate();
+
+    console.log('Database PostgreSQL connected!');
+
+    await sequelize.sync();
+
+    console.log('Database models synchronized!');
+
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error('Server startup failed:', error.message);
+    process.exit(1);
+  }
+}
+
+startServer();
+
+module.exports = app;
