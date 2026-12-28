@@ -84,3 +84,31 @@ const getAllHewan = async (req, res) => {
     });
   }
 };
+
+// READ DETAIL
+const getHewanById = async (req, res) => {
+  try {
+    const hewan = await hewanService.getHewanById(
+      req.params.id,
+      req.user.id
+    );
+
+    if (!hewan) {
+      return res.status(404).json({
+        success: false,
+        message: 'Hewan tidak ditemukan'
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: 'Berhasil mengambil detail hewan',
+      data: hewan
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
