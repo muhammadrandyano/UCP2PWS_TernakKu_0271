@@ -177,3 +177,11 @@ const deleteHewan = async (req, res) => {
     });
   }
 };
+
+module.exports = {
+  createHewan,
+  getAllHewan,
+  getHewanById,
+  updateHewan,
+  deleteHewan
+};
