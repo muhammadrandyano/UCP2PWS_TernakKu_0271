@@ -150,3 +150,30 @@ const updateHewan = async (req, res) => {
     });
   }
 };
+
+// DELETE
+const deleteHewan = async (req, res) => {
+  try {
+    const deleted = await hewanService.deleteHewan(
+      req.params.id,
+      req.user.id
+    );
+
+    if (!deleted) {
+      return res.status(404).json({
+        success: false,
+        message: 'Hewan tidak ditemukan'
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: 'Hewan berhasil dihapus'
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
