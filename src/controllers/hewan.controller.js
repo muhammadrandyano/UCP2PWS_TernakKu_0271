@@ -36,3 +36,33 @@ const validateHewan = (data, partial = false) => {
 
   return null;
 };
+
+// CREATE
+const createHewan = async (req, res) => {
+  try {
+    const validationError = validateHewan(req.body);
+
+    if (validationError) {
+      return res.status(400).json({
+        success: false,
+        message: validationError
+      });
+    }
+
+    const hewan = await hewanService.createHewan(
+      req.body,
+      req.user.id
+    );
+
+    return res.status(201).json({
+      success: true,
+      message: 'Hewan berhasil ditambahkan',
+      data: hewan
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
