@@ -1,125 +1,173 @@
 # 🐄 TernakKu – Backend API
 
-**UCP 2 PWS | Project 0271**
+## 1. Deskripsi Proyek
 
-TernakKu merupakan proyek pengembangan backend API yang berfokus pada pengelolaan data peternakan. Aplikasi ini dikembangkan menggunakan Node.js, Express.js, PostgreSQL, dan Sequelize ORM.
+**TernakKu** merupakan aplikasi pengelolaan data peternakan yang dikembangkan untuk membantu pengguna dalam mengelola informasi hewan ternak secara digital.
 
-## 🛠️ Teknologi yang Digunakan
+Backend TernakKu dibangun menggunakan **Node.js, Express.js, dan PostgreSQL** dengan menerapkan RESTful API. Sistem menyediakan fitur autentikasi pengguna serta pengelolaan data hewan ternak menggunakan operasi CRUD (Create, Read, Update, Delete).
 
-- Node.js
-- Express.js
-- PostgreSQL
-- Sequelize ORM
-- JSON Web Token (JWT)
-- Bcrypt
-- Dotenv
-- Nodemon
+Aplikasi ini menggunakan JSON Web Token (JWT) untuk autentikasi dan Sequelize ORM untuk mengelola interaksi dengan database PostgreSQL.
 
-## 📁 Struktur Project
+## 2. Teknologi yang Digunakan
+
+| Teknologi | Kegunaan |
+|---|---|
+| Node.js | Runtime JavaScript |
+| Express.js | Framework backend |
+| PostgreSQL | Database |
+| Sequelize | ORM |
+| JWT | Autentikasi pengguna |
+| Bcrypt | Hashing password |
+| Postman | Pengujian API |
+| Dotenv | Pengelolaan environment variable |
+
+## 3. Fitur Utama
+
+### A. Autentikasi Pengguna
+- Registrasi akun pengguna.
+- Login menggunakan email dan password.
+- Password disimpan dalam bentuk hash menggunakan Bcrypt.
+- Autentikasi menggunakan JSON Web Token (JWT).
+
+### B. Manajemen Profil Pengguna
+- Menampilkan informasi profil pengguna.
+- Mengakses profil menggunakan token autentikasi.
+
+### C. Manajemen Data Hewan Ternak
+- Menambahkan data hewan ternak.
+- Menampilkan seluruh data hewan ternak.
+- Menampilkan detail hewan berdasarkan ID.
+- Memperbarui data hewan ternak.
+- Menghapus data hewan ternak.
+
+### D. Database
+- Menggunakan PostgreSQL.
+- Menggunakan Sequelize ORM.
+- Relasi antara tabel User dan Hewan menggunakan relasi One-to-Many.
+
+## 4. Struktur Folder
 
 ```text
 UCP2-TernakKu/
+│
 ├── src/
 │   ├── config/
 │   │   └── database.js
+│   │
 │   ├── controllers/
+│   │   ├── auth.controller.js
+│   │   └── user.controller.js
+│   │
 │   ├── middlewares/
+│   │   └── auth.middleware.js
+│   │
 │   ├── models/
-│   │   ├── Hewan.model.js
 │   │   ├── User.model.js
+│   │   ├── Hewan.model.js
 │   │   └── index.js
+│   │
 │   ├── routes/
+│   │   ├── auth.routes.js
+│   │   └── user.routes.js
+│   │
 │   ├── services/
-│   ├── validations/
+│   │   └── auth.service.js
+│   │
 │   └── index.js
+│
 ├── tests/
 │   └── unit/
+│
 ├── .env
 ├── .gitignore
 ├── package.json
-└── package-lock.json
+├── package-lock.json
+└── README.md
 ```
 
-## 🚀 Menjalankan Project di Lokal
+## 5. Persyaratan Sistem
 
-### 1. Clone Repository
+Sebelum menjalankan proyek, pastikan perangkat sudah memiliki:
+
+- Node.js
+- npm
+- PostgreSQL
+- Postman
+- Visual Studio Code (opsional)
+
+## 6. Instalasi dan Menjalankan Proyek Secara Lokal
+
+### Langkah 1 – Clone Repository
 
 ```bash
-git clone https://github.com/muhammadrandyano/UCP2PWS_TernakKu_0271.git
+git clone [URL_REPOSITORY]
 ```
 
-### 2. Masuk ke Folder Project
+Masuk ke direktori proyek:
 
 ```bash
-cd UCP2PWS_TernakKu_0271
+cd UCP2-TernakKu
 ```
 
-### 3. Install Dependencies
+### Langkah 2 – Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Konfigurasi Environment
+### Langkah 3 – Membuat Database
 
-Buat file `.env` dan sesuaikan konfigurasi database:
+Buat database PostgreSQL dengan nama:
+
+```sql
+CREATE DATABASE ternakku_ucp2;
+```
+
+### Langkah 4 – Konfigurasi Environment
+
+Buat atau sesuaikan file `.env` pada direktori utama proyek.
 
 ```env
 PORT=3000
+
 DB_HOST=localhost
 DB_PORT=5432
-DB_NAME=nama_database
+DB_NAME=ternakku_ucp2
 DB_USER=postgres
-DB_PASSWORD=password_database
+DB_PASSWORD=your_password
+
+JWT_SECRET=your_jwt_secret
 ```
 
-Sesuaikan nama variabel dengan konfigurasi pada `src/config/database.js`.
+Sesuaikan konfigurasi database dengan PostgreSQL yang digunakan.
 
-### 5. Menjalankan Server
+**Catatan:** Jangan mengunggah file `.env` ke repository GitHub karena berisi informasi sensitif.
 
-Mode development:
+### Langkah 5 – Menjalankan Server
+
+Jalankan perintah:
 
 ```bash
 npm run dev
 ```
 
-Mode production:
-
-```bash
-npm start
-```
-
-Server berjalan pada:
+Jika berhasil, terminal akan menampilkan:
 
 ```text
-http://localhost:3000
+Database PostgreSQL connected!
+Database models synchronized!
+Server running on port 3000
 ```
 
-## 📊 Laporan Progres Pengerjaan
+### Langkah 6 – Mengecek API
 
-### 📅 Hari 1 – 27 Desember 2026
+Buka browser atau Postman:
 
-**Fokus: Inisialisasi Project dan Konfigurasi Backend**
+```text
+GET http://localhost:3000/
+```
 
-Pekerjaan yang telah dilakukan:
-
-- [x] Membuat project backend TernakKu.
-- [x] Menginisialisasi project Node.js.
-- [x] Mengatur konfigurasi `package.json`.
-- [x] Menginstal dependencies yang diperlukan.
-- [x] Membuat struktur folder utama backend.
-- [x] Mengatur koneksi database PostgreSQL menggunakan Sequelize.
-- [x] Membuat model User.
-- [x] Membuat model Hewan.
-- [x] Membuat relasi antara User dan Hewan.
-- [x] Menjalankan server backend pada port 3000.
-- [x] Memastikan koneksi database PostgreSQL berhasil.
-- [x] Menguji endpoint utama API melalui browser.
-- [x] Membuat repository GitHub dan melakukan commit awal.
-
-**Hasil Pengerjaan:**
-
-Server backend berhasil dijalankan dan database PostgreSQL berhasil terkoneksi. Endpoint utama menampilkan respons JSON:
+Response:
 
 ```json
 {
@@ -128,47 +176,136 @@ Server backend berhasil dijalankan dan database PostgreSQL berhasil terkoneksi. 
 }
 ```
 
-**Status:** Tahap inisialisasi backend selesai.
+## 7. Dokumentasi Endpoint API
 
-### 📅 Hari 2 – 28 Desember 2026
+Base URL:
 
-**Fokus: Pengembangan Fitur Backend**
+```text
+http://localhost:3000/api/v1
+```
 
-Target pengerjaan:
+### A. Authentication
 
-- [ ] Melanjutkan pengembangan authentication.
-- [ ] Membuat fitur registrasi dan login pengguna.
-- [ ] Mengembangkan middleware autentikasi.
-- [ ] Mengembangkan CRUD data hewan.
-- [ ] Mengembangkan routes dan controllers.
-- [ ] Melakukan pengujian API menggunakan Postman.
-- [ ] Memperbaiki error dan melakukan pengujian ulang.
+| Method | Endpoint | Fungsi |
+|---|---|---|
+| POST | `/auth/register` | Registrasi pengguna |
+| POST | `/auth/login` | Login pengguna |
 
-**Status:** Direncanakan.
+**Contoh Register:**
 
-### 📅 Finalisasi – 29 Desember 2026
+```json
+{
+  "nama": "Randy",
+  "email": "randy@example.com",
+  "password": "password123"
+}
+```
 
-**Fokus: Pengujian dan Persiapan Presentasi**
+**Contoh Login:**
 
-Target pengerjaan:
+```json
+{
+  "email": "randy@example.com",
+  "password": "password123"
+}
+```
 
-- [ ] Menyelesaikan seluruh fitur utama.
-- [ ] Melakukan pengujian seluruh endpoint.
-- [ ] Memastikan validasi dan autentikasi berjalan.
-- [ ] Memperbaiki bug yang ditemukan.
-- [ ] Melengkapi dokumentasi API.
-- [ ] Memperbarui laporan progres README.
-- [ ] Melakukan persiapan presentasi dan demo project.
+### B. User
 
-**Status:** Direncanakan.
+| Method | Endpoint | Fungsi |
+|---|---|---|
+| GET | `/users/profile` | Menampilkan profil pengguna |
 
-## 📌 Target Project
+Endpoint profil membutuhkan token JWT melalui Authorization Header.
 
-Project TernakKu ditargetkan selesai sebelum presentasi dan demonstrasi pada hari Selasa, 29 Desember 2026.
+```text
+Authorization: Bearer [TOKEN]
+```
 
-## 👨‍💻 Developer
+### C. Hewan Ternak
 
-**Nama:** Muhammad Randyano  
-**Kode:** 0271  
-**Project:** UCP 2 PWS  
-**Repository:** [UCP2PWS_TernakKu_0271](https://github.com/muhammadrandyano/UCP2PWS_TernakKu_0271)
+| Method | Endpoint | Fungsi |
+|---|---|---|
+| POST | `/hewan` | Menambahkan hewan |
+| GET | `/hewan` | Menampilkan semua hewan |
+| GET | `/hewan/:id` | Menampilkan detail hewan |
+| PUT | `/hewan/:id` | Memperbarui data hewan |
+| DELETE | `/hewan/:id` | Menghapus data hewan |
+
+**Contoh Request Tambah Hewan:**
+
+```json
+{
+  "nama": "Sapi Limousin",
+  "jenis": "Sapi",
+  "umur": 2,
+  "harga": 15000000,
+  "status": "tersedia"
+}
+```
+
+**Contoh Request Update Hewan:**
+
+```json
+{
+  "nama": "Sapi Limousin Premium",
+  "jenis": "Sapi",
+  "umur": 3,
+  "harga": 18000000,
+  "status": "tersedia"
+}
+```
+
+## 8. Pengujian API Menggunakan Postman
+
+Pengujian dilakukan menggunakan Postman untuk memastikan seluruh endpoint dapat berjalan sesuai fungsinya.
+
+### Hasil Pengujian
+
+| No. | Pengujian | Method | Hasil |
+|---|---|---|---|
+| 1 | Registrasi pengguna | POST | Berhasil |
+| 2 | Login pengguna | POST | Berhasil |
+| 3 | Menampilkan profil | GET | Berhasil |
+| 4 | Menambahkan data hewan | POST | Berhasil |
+| 5 | Menampilkan semua hewan | GET | Berhasil |
+| 6 | Menampilkan detail hewan | GET | Berhasil |
+| 7 | Memperbarui data hewan | PUT | Berhasil |
+| 8 | Menghapus data hewan | DELETE | Berhasil |
+
+### Ringkasan Pengujian
+
+Berdasarkan pengujian yang telah dilakukan, seluruh fitur utama API TernakKu berhasil dijalankan.
+
+Pengujian menghasilkan response HTTP yang sesuai, di antaranya:
+
+- `200 OK` – Permintaan berhasil.
+- `201 Created` – Data berhasil dibuat.
+
+Dengan demikian, fitur utama autentikasi, pengelolaan profil, serta CRUD data hewan ternak telah berhasil diuji menggunakan Postman.
+
+## 9. Relasi Database
+
+Sistem menggunakan dua model utama, yaitu User dan Hewan.
+
+Relasi database menggunakan konsep **One-to-Many**, yaitu:
+
+- Satu User dapat memiliki banyak data Hewan.
+- Satu Hewan hanya dimiliki oleh satu User.
+
+Relasi diimplementasikan menggunakan Sequelize ORM dengan foreign key `userId`.
+
+## 10. Kesimpulan
+
+Backend **TernakKu** telah berhasil dikembangkan menggunakan Node.js, Express.js, PostgreSQL, dan Sequelize ORM.
+
+Fitur utama yang berhasil diimplementasikan meliputi autentikasi pengguna, pengelolaan profil, serta pengelolaan data hewan ternak menggunakan operasi CRUD.
+
+Berdasarkan hasil pengujian menggunakan Postman, seluruh endpoint utama yang dikembangkan berhasil memberikan response sesuai dengan fungsi masing-masing.
+
+Proyek ini menjadi implementasi pengembangan RESTful API dengan database relasional, autentikasi JWT, serta pengelolaan data menggunakan Sequelize ORM.
+
+---
+
+**TernakKu Backend – UCP 2 PAM**  
+Dikembangkan sebagai bagian dari penyelesaian tugas UCP 2 Pemrograman Aplikasi Mobile.
