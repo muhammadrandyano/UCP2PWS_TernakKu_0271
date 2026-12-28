@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - TernakKu</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+
+  <main class="auth-container">
+    <div class="auth-card">
+
+      <div class="auth-logo">
+        <div class="logo-icon">🐄</div>
+        <h1>TernakKu</h1>
+        <p>Sistem Manajemen Peternakan</p>
+      </div>
+
+      <div class="auth-heading">
+        <h2>Selamat Datang!</h2>
+        <p>Silakan login untuk mengelola ternakmu.</p>
+      </div>
+
+      <div id="authMessage" class="auth-message"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="Masukkan email kamu"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Masukkan password"
+            required
+          >
+        </div>
+
+        <button type="submit" id="submitButton" class="auth-submit">
+          Masuk
+        </button>
+      </form>
+
+      <p class="auth-footer">
+        Belum punya akun?
+        <a href="register.html">Daftar sekarang</a>
+      </p>
+
+    </div>
+
+    <p class="auth-copyright">
+      © 2026 TernakKu. Sistem Manajemen Peternakan.
+    </p>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
