@@ -8,16 +8,39 @@ const sequelize = require('./config/database');
 // Inisialisasi model dan relasi
 require('./models');
 
-// Import routes
 const authRoutes = require('./routes/auth.routes');
 const userRoutes = require('./routes/user.routes');
 const hewanRoutes = require('./routes/hewan.routes');
 
 const app = express();
 
-// Middleware
+// Middleware dasar
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// Koneksi database untuk setiap request API
+let databaseConnection;
+
+app.use('/api', async (req, res, next) => {
+  try {
+    if (!databaseConnection) {
+      databaseConnection = sequelize.authenticate().catch((error) => {
+        databaseConnection = null;
+        throw error;
+      });
+    }
+
+    await databaseConnection;
+    next();
+  } catch (error) {
+    console.error('Database connection failed:', error.message);
+
+    res.status(500).json({
+      success: false,
+      message: 'Database connection failed'
+    });
+  }
+});
 
 // File website
 app.use(express.static(path.join(__dirname, '../public')));
@@ -36,30 +59,7 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Koneksi database untuk serverless
-let databaseConnection;
-
-app.use(async (req, res, next) => {
-  try {
-    if (!databaseConnection) {
-      databaseConnection = sequelize.authenticate().catch((error) => {
-        databaseConnection = null;
-        throw error;
-      });
-    }
-
-    await databaseConnection;
-    next();
-  } catch (error) {
-    console.error('Database connection failed:', error);
-    res.status(500).json({
-      success: false,
-      message: 'Database connection failed'
-    });
-  }
-});
-
-// Jalankan server hanya ketika di lokal
+// Jalankan server ketika di lokal
 if (require.main === module) {
   async function startServer() {
     try {
