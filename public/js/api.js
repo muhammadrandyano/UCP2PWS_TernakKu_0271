@@ -1,10 +1,10 @@
 
-// ======================================
-// TernakKu - API Configuration
-// ======================================
+/* ======================================
+   TERNAKKU - API CONFIGURATION
+====================================== */
 
-// Alamat backend
-const API_BASE_URL = 'http://localhost:3000/api/v1';
+// Menggunakan domain yang sama dengan website Vercel
+const API_BASE_URL = '/api/v1';
 
 // Mengambil token login dari localStorage
 function getToken() {
@@ -26,9 +26,7 @@ function removeToken() {
 function getCurrentUser() {
   const user = localStorage.getItem('ternakku_user');
 
-  if (!user) {
-    return null;
-  }
+  if (!user) return null;
 
   try {
     return JSON.parse(user);
@@ -62,11 +60,24 @@ async function apiRequest(endpoint, options = {}) {
       headers
     });
 
-    const result = await response.json();
+    const contentType = response.headers.get('content-type') || '';
+
+    let result;
+
+    if (contentType.includes('application/json')) {
+      result = await response.json();
+    } else {
+      const responseText = await response.text();
+      throw new Error(
+        `Server mengembalikan respons bukan JSON (${response.status}). Periksa konfigurasi backend Vercel.`
+      );
+    }
 
     if (!response.ok) {
       throw new Error(
-        result.message || result.error || 'Terjadi kesalahan pada server'
+        result.message ||
+        result.error ||
+        'Terjadi kesalahan pada server'
       );
     }
 
