@@ -1,7 +1,7 @@
 
-/* ==============================
-   TernakKu - Main Stylesheet
-================================ */
+/* ==========================================
+   TERNAKKU - MAIN STYLESHEET
+========================================== */
 
 * {
   margin: 0;
@@ -29,11 +29,14 @@ body {
 
 button,
 input,
-select {
+select,
+textarea {
   font: inherit;
 }
 
-/* Layout */
+/* ==========================================
+   DASHBOARD LAYOUT
+========================================== */
 
 .app {
   display: flex;
@@ -237,6 +240,8 @@ tbody tr:hover {
   background: #f8fbf8;
 }
 
+/* Status */
+
 .status {
   display: inline-block;
   padding: 6px 10px;
@@ -276,7 +281,7 @@ tbody tr:hover {
   color: #bd2836;
 }
 
-/* Messages */
+/* Dashboard Messages */
 
 #message {
   margin-bottom: 15px;
@@ -291,7 +296,176 @@ tbody tr:hover {
   color: var(--danger);
 }
 
-/* Responsive */
+/* ==========================================
+   AUTH PAGE - LOGIN & REGISTER
+========================================== */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  background: linear-gradient(135deg, #e8f5ec, #f4f7f5);
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+}
+
+.auth-card {
+  width: 100%;
+  background: #ffffff;
+  padding: 38px;
+  border-radius: 18px;
+  border: 1px solid #e5ebe6;
+  box-shadow: 0 12px 35px rgba(23, 77, 53, 0.10);
+}
+
+/* Auth Logo */
+
+.auth-logo {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo-icon {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.auth-logo h1 {
+  color: #198754;
+  font-size: 32px;
+  margin-bottom: 5px;
+}
+
+.auth-logo p {
+  color: #7b8b80;
+  font-size: 14px;
+}
+
+/* Auth Heading */
+
+.auth-heading {
+  margin-bottom: 25px;
+}
+
+.auth-heading h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+  color: #26352c;
+}
+
+.auth-heading p {
+  color: #7b8b80;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Auth Message */
+
+.auth-message {
+  display: none;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.auth-message:not(:empty) {
+  display: block;
+}
+
+/* Auth Form */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #365443;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #dce5de;
+  border-radius: 9px;
+  outline: none;
+  background: #ffffff;
+  color: #26352c;
+  transition: 0.2s;
+}
+
+.form-group input::placeholder {
+  color: #a0aaa3;
+}
+
+.form-group input:focus {
+  border-color: #198754;
+  box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.12);
+}
+
+/* Auth Submit Button */
+
+.auth-submit {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: #198754;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.auth-submit:hover {
+  background: #146c43;
+}
+
+.auth-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Auth Footer */
+
+.auth-footer {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 14px;
+  color: #7b8b80;
+}
+
+.auth-footer a {
+  color: #198754;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+.auth-copyright {
+  text-align: center;
+  margin-top: 22px;
+  color: #7b8b80;
+  font-size: 12px;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
 
 @media (max-width: 900px) {
   .sidebar {
@@ -343,5 +517,19 @@ tbody tr:hover {
   .section-header {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 28px 22px;
+  }
+
+  .auth-logo h1 {
+    font-size: 28px;
+  }
+
+  .auth-heading h2 {
+    font-size: 21px;
   }
 }
