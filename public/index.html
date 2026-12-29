@@ -15,7 +15,7 @@
 
       <nav>
         <a href="index.html" class="active">🏠 Dashboard</a>
-        <a href="#data-ternak">🐮 Data Ternak</a>
+        <a href="data-ternak.html">🐮 Data Ternak</a>
       </nav>
 
       <button id="logoutBtn" class="logout-btn">Keluar</button>
@@ -35,46 +35,41 @@
           <span>Total Ternak</span>
           <h2 id="totalHewan">0</h2>
         </div>
+
         <div class="stat-card">
           <span>Ternak Tersedia</span>
           <h2 id="tersediaHewan">0</h2>
         </div>
+
         <div class="stat-card">
           <span>Ternak Terjual</span>
           <h2 id="terjualHewan">0</h2>
         </div>
       </section>
 
-      <section class="data-section" id="data-ternak">
+      <section class="data-section">
         <div class="section-header">
           <div>
-            <h2>Data Ternak</h2>
-            <p>Kelola seluruh data hewan ternak milikmu.</p>
+            <h2>Ringkasan Peternakan</h2>
+            <p>Informasi singkat mengenai data peternakanmu.</p>
           </div>
-          <button id="addHewanBtn">+ Tambah Ternak</button>
         </div>
 
         <div id="message"></div>
 
-        <div class="table-wrapper">
-          <table>
-            <thead>
-              <tr>
-                <th>No</th>
-                <th>Nama Ternak</th>
-                <th>Jenis</th>
-                <th>Umur</th>
-                <th>Harga</th>
-                <th>Status</th>
-                <th>Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="hewanTable">
-              <tr>
-                <td colspan="7">Memuat data ternak...</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="stat-card">
+          <h2>🐄 Selamat Datang di TernakKu!</h2>
+          <p style="margin-top: 12px; color: #7b8b80;">
+            Kelola dan pantau seluruh data hewan ternakmu
+            melalui sistem manajemen peternakan TernakKu.
+          </p>
+
+          <a href="data-ternak.html"
+             style="display:inline-block; margin-top:20px;
+             background:#198754; color:white; padding:12px 18px;
+             border-radius:8px; text-decoration:none;">
+            Kelola Data Ternak
+          </a>
         </div>
       </section>
     </main>

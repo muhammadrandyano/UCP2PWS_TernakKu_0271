@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TernakKu - Data Ternak</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h2>🐄 TernakKu</h2>
+      <p class="sidebar-subtitle">Sistem Manajemen Peternakan</p>
+
+      <nav>
+        <a href="index.html">🏠 Dashboard</a>
+        <a href="data-ternak.html" class="active">🐮 Data Ternak</a>
+      </nav>
+
+      <button id="logoutBtn" class="logout-btn">Keluar</button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1>Data Ternak</h1>
+          <p>Kelola seluruh data hewan ternak milikmu.</p>
+        </div>
+        <div id="userName">Pengguna</div>
+      </header>
+
+      <section class="data-section">
+        <div class="section-header">
+          <div>
+            <h2>Daftar Hewan Ternak</h2>
+            <p>Tambah, edit, dan hapus data hewan ternak.</p>
+          </div>
+
+          <button id="addHewanBtn">+ Tambah Ternak</button>
+        </div>
+
+        <div id="message"></div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Ternak</th>
+                <th>Jenis</th>
+                <th>Umur</th>
+                <th>Harga</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+
+            <tbody id="hewanTable">
+              <tr>
+                <td colspan="7" style="text-align:center">
+                  Memuat data ternak...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

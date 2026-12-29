@@ -1,26 +1,36 @@
 
 // ======================================
-// TernakKu - Dashboard Controller
+// TernakKu - Dashboard & Data Ternak
 // ======================================
 
-// Pastikan pengguna sudah login
 document.addEventListener('DOMContentLoaded', () => {
   if (!getToken()) {
     window.location.href = 'login.html';
     return;
   }
 
+  const logoutBtn = document.getElementById('logoutBtn');
+
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', logout);
+  }
+
+  const addHewanBtn = document.getElementById('addHewanBtn');
+
+  if (addHewanBtn) {
+    addHewanBtn.addEventListener('click', tambahHewan);
+  }
+
   loadProfile();
+
+  // Dashboard dan Data Ternak menggunakan API yang sama
   loadHewan();
-
-  document.getElementById('addHewanBtn')
-    .addEventListener('click', tambahHewan);
-
-  document.getElementById('logoutBtn')
-    .addEventListener('click', logout);
 });
 
-// Mengambil data dari berbagai bentuk response API
+// ======================================
+// RESPONSE DATA
+// ======================================
+
 function getResponseData(result) {
   return result.data ?? result;
 }
@@ -34,8 +44,12 @@ async function loadProfile() {
     const result = await apiRequest('/users/profile');
     const user = getResponseData(result);
 
-    document.getElementById('userName').textContent =
-      user.nama || user.email || 'Pengguna';
+    const userName = document.getElementById('userName');
+
+    if (userName) {
+      userName.textContent =
+        user.nama || user.email || 'Pengguna';
+    }
 
   } catch (error) {
     showMessage(error.message, 'error');
@@ -59,18 +73,27 @@ async function loadHewan() {
 
     // Menghitung statistik
     const total = hewanList.length;
+
     const tersedia = hewanList.filter(
       item => item.status === 'tersedia'
     ).length;
+
     const terjual = hewanList.filter(
       item => item.status === 'terjual'
     ).length;
 
-    document.getElementById('totalHewan').textContent = total;
-    document.getElementById('tersediaHewan').textContent = tersedia;
-    document.getElementById('terjualHewan').textContent = terjual;
+    // Statistik hanya ada di halaman Dashboard
+    const totalElement = document.getElementById('totalHewan');
+    const tersediaElement = document.getElementById('tersediaHewan');
+    const terjualElement = document.getElementById('terjualHewan');
 
-    // Jika data kosong
+    if (totalElement) totalElement.textContent = total;
+    if (tersediaElement) tersediaElement.textContent = tersedia;
+    if (terjualElement) terjualElement.textContent = terjual;
+
+    // Tabel hanya ada di halaman Data Ternak
+    if (!table) return;
+
     if (total === 0) {
       table.innerHTML = `
         <tr>
@@ -82,16 +105,15 @@ async function loadHewan() {
       return;
     }
 
-    // Menampilkan data ke tabel
     table.innerHTML = hewanList.map((hewan, index) => `
       <tr>
         <td>${index + 1}</td>
         <td>${escapeHTML(hewan.nama)}</td>
         <td>${escapeHTML(hewan.jenis)}</td>
-        <td>${hewan.umur} bulan</td>
+        <td>${Number(hewan.umur)} bulan</td>
         <td>${formatRupiah(hewan.harga)}</td>
         <td>
-          <span class="status ${hewan.status}">
+          <span class="status ${escapeHTML(hewan.status)}">
             ${escapeHTML(hewan.status)}
           </span>
         </td>
@@ -114,13 +136,15 @@ async function loadHewan() {
   } catch (error) {
     console.error(error);
 
-    table.innerHTML = `
-      <tr>
-        <td colspan="7" style="text-align:center">
-          Gagal memuat data ternak.
-        </td>
-      </tr>
-    `;
+    if (table) {
+      table.innerHTML = `
+        <tr>
+          <td colspan="7" style="text-align:center">
+            Gagal memuat data ternak.
+          </td>
+        </tr>
+      `;
+    }
 
     showMessage(error.message, 'error');
   }
@@ -307,7 +331,10 @@ function logout() {
 function showMessage(message, type = 'success') {
   const element = document.getElementById('message');
 
+  if (!element) return;
+
   element.textContent = message;
+
   element.className =
     type === 'success' ? 'message-success' : 'message-error';
 }
